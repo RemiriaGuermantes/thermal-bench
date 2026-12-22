@@ -43,14 +43,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Linux GUI/build packages
+      - name: Install Linux GUI/build packages (Python 3.12)
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3 python3-venv python3-tk xvfb xauth
+          sudo apt-get install -y software-properties-common
+          sudo add-apt-repository -y ppa:deadsnakes/ppa
+          sudo apt-get update
+          sudo apt-get install -y python3.12 python3.12-venv python3.12-tk xvfb xauth
+          python3.12 -c "import tkinter"
 
       - name: Create virtualenv and install dependencies
         run: |
-          python3 -m venv .venv
+          python3.12 -m venv .venv
           .venv/bin/python -m pip install --upgrade pip
           .venv/bin/python -m pip install -r requirements.txt -r requirements-release.txt -r requirements-build.txt
 

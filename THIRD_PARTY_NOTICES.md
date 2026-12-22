@@ -21,11 +21,11 @@ the two fonts under `fonts/` and their license texts.
 
 | Component | Requirement / verified version | Purpose | License |
 | --- | --- | --- | --- |
-| Python | 3.10+; 0.1.0 builds use Windows 3.12 and Linux 3.10 | runtime and Tkinter | Python Software Foundation License (PSF-2.0) |
+| Python | 3.12+; 0.1.0 builds use Windows 3.12 and Linux 3.12 | runtime and Tkinter | Python Software Foundation License (PSF-2.0) |
 | Tcl/Tk | as supplied by Python | GUI toolkit used by Tkinter | Tcl/Tk License (BSD-style) |
-| NumPy | `numpy>=1.26`; 0.1.0 builds pinned 2.2.6 | numerical arrays and linear algebra | BSD-3-Clause |
+| NumPy | `numpy>=2.5.5`; 0.1.0 builds pinned 2.5.5 | numerical arrays and linear algebra | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 |
 | pyserial | `pyserial>=3.5`; 0.1.0 builds pinned 3.5 | serial-port access | BSD-3-Clause |
-| Pillow | `Pillow>=10.0`; 0.1.0 builds pinned 12.3.0 | image/icon/bitmap rendering | MIT-CMU (Pillow license; older releases also described as HPND/PIL License) |
+| Pillow | `Pillow>=13.0.0`; 0.1.0 builds pinned 13.0.0 | image/icon/bitmap rendering | MIT-CMU (Pillow license; older releases also described as HPND/PIL License) |
 | pyvisa (optional) | `pyvisa>=1.14` | VISA SCPI transport | MIT |
 
 The direct Python packages use permissive licenses that are compatible with
@@ -34,13 +34,12 @@ user's Python installation, not vendored here.
 
 ### Binary-wheel notes
 
-- **NumPy:** the 2.2.6 release license reports BSD-3-Clause for
-  NumPy itself and also bundles or uses components under BSD-3-Clause
-  (OpenBLAS, LAPACK), MIT, Zlib, and the GCC Runtime Library Exception
-  (`GPL-3.0-or-later WITH GCC-exception-3.1` for parts of the GCC runtime).
-  The GCC exception is the mechanism that permits distribution with a GPLv3
-  application; retain NumPy's complete license notice when shipping wheels or
-  executables.
+- **NumPy:** the 2.5.5 release license reports BSD-3-Clause AND 0BSD AND MIT
+  AND Zlib AND CC0-1.0 for NumPy and its bundled components, including
+  OpenBLAS, LAPACK, and parts of the GCC runtime under the GCC Runtime Library
+  Exception (`GPL-3.0-or-later WITH GCC-exception-3.1`). The GCC exception is
+  the mechanism that permits distribution with a GPLv3 application; retain
+  NumPy's complete license notice when shipping wheels or executables.
 - **Pillow:** binary wheels may include native libraries such as zlib,
   libjpeg-turbo, libtiff, libwebp, FreeType, Little CMS, and OpenJPEG, each
   under its own upstream license. They are not vendored in this source

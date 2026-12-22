@@ -63,7 +63,7 @@
 
 ## 快速开始
 
-要求：Python 3.10+ 和 Tk 8.6。Windows 使用 Windows 10/11；Linux 使用
+要求：Python 3.12+ 和 Tk 8.6。Windows 使用 Windows 10/11；Linux 使用
 X11 会话（Wayland 桌面可通过 XWayland 运行）。Linux 的 UI 分支、字体加载、
 文件夹打开和 CI 冒烟已随本仓库提供；具体发行版、Tk 版本、串口设备和
 显示服务器仍需在目标机器验收。

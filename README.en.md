@@ -78,7 +78,7 @@ Run from source or build locally as described below.
 
 ## Quick start
 
-Requirements: Python 3.10+ and Tk 8.6. Windows uses Windows 10/11; Linux
+Requirements: Python 3.12+ and Tk 8.6. Windows uses Windows 10/11; Linux
 uses an X11 session (Wayland desktops can run through XWayland). Linux UI,
 font loading, folder opening and a headless CI smoke path are included; specific
 distributions, Tk versions, serial devices and display servers still need
