@@ -161,6 +161,21 @@ class TestInversion(unittest.TestCase):
         self.assertAlmostEqual(abs(ratio), 0.547, places=2)
         self.assertAlmostEqual(np.degrees(-np.angle(ratio)), 76.1, delta=0.5)
 
+    def test_point_stats_phase_near_branch_cut(self):
+        period = 10.0
+        t = np.arange(0, 8 * period, 1 / 5.0)
+        omega = 2 * np.pi / period
+        for phase_deg in (171.6, 180.0, 188.4):
+            rng = np.random.default_rng(42)
+            transfer = 0.2 * np.exp(1j * np.radians(phase_deg))
+            hot = np.cos(omega * t) + rng.normal(0, 0.0005, t.size)
+            cold = (transfer * np.exp(1j * omega * t)).real
+            cold += rng.normal(0, 0.0005, t.size)
+            _value, _s_log, s_phase = ti.point_stats(
+                t, hot, cold, period, blocks=4)
+            self.assertLess(np.degrees(s_phase), 0.2,
+                            f"phase={phase_deg}° gave s_phase={np.degrees(s_phase):.3f}°")
+
     def test_fit_recovers_tau(self):
         rng = np.random.default_rng(3)
         periods = (20, 30, 45)

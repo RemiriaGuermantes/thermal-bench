@@ -177,7 +177,8 @@ def point_stats(t, hot, cold, period, blocks=4, ambient=None):
     if not np.all(np.isfinite(parts)):
         raise SystemExit("分块拟合出现非有限值，数据异常")
     s_log = np.std(np.log(np.abs(parts)), ddof=1) / np.sqrt(blocks)
-    s_phase = np.std(np.angle(parts), ddof=1) / np.sqrt(blocks)
+    # 相对全样本相位求离散度，避免分块相位落在 ±π 两侧时主值差 2π。
+    s_phase = np.std(np.angle(parts / value), ddof=1) / np.sqrt(blocks)
     # 下限取物理合理值（≈幅值 0.1%、相位 0.01°）：数据过干净时分块重复性会
     # 趋近 0，若不加下限，权重会无限放大、χ² 失去意义。
     return value, max(float(s_log), 1e-3), max(float(s_phase), np.radians(0.01))

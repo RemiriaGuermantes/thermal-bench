@@ -51,6 +51,8 @@ Run from source or build locally as described below.
 - **Mode A (single sample):** multi-period rod method, reporting thermal
   diffusivity α and conductivity k = α·ρ·cp, phase/amplitude/combined results,
   H=0 versus H-fitted models, explicit unavailable results, and diagnostics.
+  The model requires the cold sensor at the sample's actual insulated end;
+  no additional conductive sample segment or heat sink may be behind it.
 - **Mode B (two-end stack):** total thermal conductance G (W/K) and leak K,
   with K=0 and fitted-K models; unknown C_ref is kept symbolic.
 - **Ambient correction:** the ambient-role curve is always recorded; detrending

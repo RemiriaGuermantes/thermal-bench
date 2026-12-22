@@ -64,6 +64,11 @@ Inputs include:
   interval; T is read-only here and comes from the Power page;
 - optional ambient-role drift correction for the fit (default off).
 
+The model assumes the cold sensor is at the sample's actual insulated end
+(`theta'(L) = 0`). Do not leave a further conductive sample segment or attach a
+heat sink behind that sensor: the `1/cosh(qL)` solution no longer applies, and
+fitting H (side-wall loss only) cannot correct an end heat sink.
+
 Measured outputs:
 
 - thermal diffusivity α and thermal conductivity k = α ρ cp;
