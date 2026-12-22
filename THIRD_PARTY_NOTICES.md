@@ -2,7 +2,7 @@
 
 Audit date: 2026-12-22. This is a summary for the repository as it stands; it is
 not legal advice and does not replace the authoritative upstream license texts.
-The texts used for the 0.1.1 packages are collected under
+The texts used for the 0.1.2 packages are collected under
 [third_party_licenses/](third_party_licenses/).
 
 The project's own software is licensed under GNU GPL v3.0 only and its
@@ -21,11 +21,11 @@ the two fonts under `fonts/` and their license texts.
 
 | Component | Requirement / verified version | Purpose | License |
 | --- | --- | --- | --- |
-| Python | 3.12+; 0.1.1 builds use Windows 3.12 and Linux 3.12 | runtime and Tkinter | Python Software Foundation License (PSF-2.0) |
+| Python | 3.12+; 0.1.2 builds use Windows 3.12 and Linux 3.12 | runtime and Tkinter | Python Software Foundation License (PSF-2.0) |
 | Tcl/Tk | as supplied by Python | GUI toolkit used by Tkinter | Tcl/Tk License (BSD-style) |
-| NumPy | `numpy>=2.5.5`; 0.1.1 builds pinned 2.5.5 | numerical arrays and linear algebra | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 |
-| pyserial | `pyserial>=3.5`; 0.1.1 builds pinned 3.5 | serial-port access | BSD-3-Clause |
-| Pillow | `Pillow>=13.0.0`; 0.1.1 builds pinned 13.0.0 | image/icon/bitmap rendering | MIT-CMU (Pillow license; older releases also described as HPND/PIL License) |
+| NumPy | `numpy>=2.5.5`; 0.1.2 builds pinned 2.5.5 | numerical arrays and linear algebra | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 |
+| pyserial | `pyserial>=3.5`; 0.1.2 builds pinned 3.5 | serial-port access | BSD-3-Clause |
+| Pillow | `Pillow>=13.0.0`; 0.1.2 builds pinned 13.0.0 | image/icon/bitmap rendering | MIT-CMU (Pillow license; older releases also described as HPND/PIL License) |
 | pyvisa (optional) | `pyvisa>=1.14` | VISA SCPI transport | MIT |
 
 The direct Python packages use permissive licenses that are compatible with
@@ -54,7 +54,7 @@ user's Python installation, not vendored here.
 
 ## Build-only dependencies
 
-The 0.1.1 portable packages are built by `tools/build_binary.py` with
+The 0.1.2 portable packages are built by `tools/build_binary.py` with
 **PyInstaller 6.22.3** (pinned in `requirements-build.txt`); its license and
 bootloader exception are in `third_party_licenses/PyInstaller-COPYING.txt`.
 The bootloader is embedded in the generated executable. `.github/workflows/`

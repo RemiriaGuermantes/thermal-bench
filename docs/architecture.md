@@ -249,7 +249,7 @@ directories are normally ignored by Git.
 - Both: source-run and PyInstaller-style resource roots are resolved by
   `core/runtime.py`; experiment and preference files stay next to the
   application in a writable directory.
-- Windows version 0.1.1 can be launched from the packaged `thermal-bench.exe`
+- Windows version 0.1.2 can be launched from the packaged `thermal-bench.exe`
   and Linux from `thermal-bench`; both show the version and an About/Legal
   dialog with the GPL notice and license-file access.
 - CI runs the unit suite on Windows (Python 3.12/3.13) and on Ubuntu, plus a
