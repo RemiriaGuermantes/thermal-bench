@@ -4,6 +4,10 @@ This is a condensed description of the two measurement modes in the software.
 The application reports more diagnostics than are listed here. Always retain
 the raw temperature records when interpreting a result.
 
+A detailed Chinese technical note on the periodic thermal-wave model, the
+data-processing algorithm and uncertainty propagation is in
+[dynamic-method.md](dynamic-method.md).
+
 ## Method provenance
 
 The software implements the standard periodic thermal-wave ("dynamic") method

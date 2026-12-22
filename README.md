@@ -209,6 +209,7 @@ Modbus 寄存器布局和通道角色；内置 PT1000 只是可选配置。实�
 
 - [架构与数据流](docs/architecture.md)
 - [测量方法与角色/环境处理](docs/measurement.md)
+- [动态法数据处理算法说明](docs/dynamic-method.md)
 - [电源接口、协议与软件波形限制](docs/power-interface.md)
 - [电源配置文件说明](power_profiles/README.md)
 - [测温设备配置说明](temperature_profiles/README.txt)

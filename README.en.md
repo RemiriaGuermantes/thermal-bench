@@ -231,6 +231,7 @@ Important limits:
 
 - [Architecture and data flow](docs/architecture.md)
 - [Measurement methods and role/ambient handling](docs/measurement.md)
+- [Periodic thermal-wave data processing (Chinese technical note)](docs/dynamic-method.md)
 - [Power interface and protocol limits](docs/power-interface.md)
 - [Power profile reference](power_profiles/README.md)
 - [Temperature profile reference](temperature_profiles/README.txt)
