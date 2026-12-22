@@ -1,0 +1,29 @@
+{
+  "id": "scpi_switch_example",
+  "label": "SCPI 开关/继电器（示例）",
+  "short_name": "Switch",
+  "description": "开关量示例：只提供 ON/OFF 命令，没有电流设定和合规电压。按实际仪器手册修改。",
+  "mode": "switch",
+  "transport": {
+    "type": "tcp",
+    "host": "192.0.2.20",
+    "port": 5025,
+    "timeout": 2.0
+  },
+  "protocol": {
+    "type": "scpi",
+    "idn_query": "*IDN?",
+    "output_on_values": ["1", "ON"],
+    "commands": {
+      "clear": ["*CLS"],
+      "output_on": "OUTP ON",
+      "output_off": "OUTP OFF",
+      "output_query": "OUTP?"
+    }
+  },
+  "capabilities": {
+    "waveforms": ["square"],
+    "min_frequency": 0.001,
+    "max_frequency": 0.5
+  }
+}

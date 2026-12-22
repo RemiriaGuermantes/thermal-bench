@@ -1,0 +1,33 @@
+{
+  "id": "scpi_visa_example",
+  "label": "SCPI 电流源（VISA 示例）",
+  "short_name": "SCPI",
+  "description": "VISA 示例，可用于 GPIB、USB-TMC 或 VISA 管理的网络仪器。需要安装 pyvisa 及相应 VISA 后端。",
+  "transport": {
+    "type": "visa",
+    "resource": "GPIB0::5::INSTR",
+    "timeout_ms": 2000
+  },
+  "protocol": {
+    "type": "scpi",
+    "idn_query": "*IDN?",
+    "output_on_values": ["1", "ON"],
+    "commands": {
+      "clear": ["*CLS"],
+      "setup": ["SOUR:FUNC CURR"],
+      "set_current": "SOUR:CURR {current}",
+      "output_on": "OUTP ON",
+      "output_off": "OUTP OFF",
+      "output_query": "OUTP?"
+    }
+  },
+  "capabilities": {
+    "min_current": -0.1,
+    "max_current": 0.1,
+    "min_compliance": 0.1,
+    "max_compliance": 30.0,
+    "waveforms": ["square"],
+    "min_frequency": 0.001,
+    "max_frequency": 0.5
+  }
+}

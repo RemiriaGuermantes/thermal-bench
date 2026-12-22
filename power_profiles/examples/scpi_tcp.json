@@ -1,0 +1,34 @@
+{
+  "id": "scpi_tcp_example",
+  "label": "SCPI 电流源（TCP 示例）",
+  "short_name": "SCPI",
+  "description": "复制到 power_profiles/ 后，按仪器手册修改地址、量程和命令。示例地址 192.0.2.10 不可连接。",
+  "transport": {
+    "type": "tcp",
+    "host": "192.0.2.10",
+    "port": 5025,
+    "timeout": 2.0
+  },
+  "protocol": {
+    "type": "scpi",
+    "idn_query": "*IDN?",
+    "output_on_values": ["1", "ON"],
+    "commands": {
+      "clear": ["*CLS"],
+      "setup": ["SOUR:FUNC CURR"],
+      "set_current": "SOUR:CURR {current}",
+      "output_on": "OUTP ON",
+      "output_off": "OUTP OFF",
+      "output_query": "OUTP?"
+    }
+  },
+  "capabilities": {
+    "min_current": -0.1,
+    "max_current": 0.1,
+    "min_compliance": 0.1,
+    "max_compliance": 30.0,
+    "waveforms": ["square"],
+    "min_frequency": 0.001,
+    "max_frequency": 0.5
+  }
+}

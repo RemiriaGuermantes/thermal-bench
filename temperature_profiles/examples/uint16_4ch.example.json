@@ -1,0 +1,32 @@
+{
+  "id": "example_uint16_4ch",
+  "label": "示例：四通道 uint16 模块",
+  "description": "假设四个通道为 uint16、0.1 °C/LSB，带一个简单的设备握手寄存器。",
+  "channel_count": 4,
+  "default_unit_id": 1,
+  "serial": {
+    "baudrate": 9600,
+    "bytesize": 8,
+    "parity": "N",
+    "stopbits": 1,
+    "timeout": 0.3
+  },
+  "read": {
+    "function": 4,
+    "address": 0,
+    "channels": [
+      {"offset": 0, "type": "uint16", "scale": 0.1},
+      {"offset": 1, "type": "uint16", "scale": 0.1},
+      {"offset": 2, "type": "uint16", "scale": 0.1},
+      {"offset": 3, "type": "uint16", "scale": 0.1}
+    ],
+    "fault_values": [65535]
+  },
+  "identify": {
+    "function": 4,
+    "address": 100,
+    "registers": 2,
+    "expected": [1, 2]
+  },
+  "plausible_range": [-50, 300]
+}

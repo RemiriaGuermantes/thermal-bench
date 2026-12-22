@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Runtime data and local preferences
+experiments/
+simulations/
+ui_theme.json
+ui_language.json
+temperature_devices.json
+sample_presets.json
+calibration_chain.json
+tec_map.json
+*.tmp
+*.bak
+*.log
+
+# Local hardware configurations. Templates in the examples/ directories stay tracked.
+power_profiles/*.json
+temperature_profiles/*.json
+
+# Build outputs
+build/
+dist/
+release/
+*.spec
+*.exe
+*.zip
+
+# Local document builds
+docs/*.pdf
+docs/*.docx
+docs/manual_build/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

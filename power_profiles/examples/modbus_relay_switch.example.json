@@ -1,0 +1,38 @@
+{
+  "id": "modbus_relay_example",
+  "label": "Modbus 继电器（示例）",
+  "short_name": "Relay",
+  "description": "开关量/继电器示例。仅开/关与周期，没有幅值和合规电压；寄存器地址按实际继电器手册修改。",
+  "mode": "switch",
+  "transport": {
+    "type": "serial",
+    "port": "COM4",
+    "baudrate": 9600,
+    "bytesize": 8,
+    "parity": "N",
+    "stopbits": 1,
+    "timeout": 0.5
+  },
+  "protocol": {
+    "type": "modbus_rtu",
+    "unit_id": 1,
+    "registers": {
+      "set_output": {
+        "address": 0,
+        "function": 5,
+        "on": 1,
+        "off": 0
+      },
+      "read_output": {
+        "address": 0,
+        "function": 1,
+        "on_values": [1]
+      }
+    }
+  },
+  "capabilities": {
+    "waveforms": ["square"],
+    "min_frequency": 0.001,
+    "max_frequency": 0.5
+  }
+}

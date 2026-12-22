@@ -1,0 +1,27 @@
+{
+  "id": "example_pt1000_4ch",
+  "label": "示例：PT1000 四通道模块",
+  "description": "与内置配置相同协议；复制到上级目录并改名后可作为自定义配置。",
+  "channel_count": 4,
+  "default_unit_id": 1,
+  "serial": {
+    "baudrate": 9600,
+    "bytesize": 8,
+    "parity": "N",
+    "stopbits": 1,
+    "timeout": 0.3
+  },
+  "read": {
+    "function": 4,
+    "address": 0,
+    "channels": [
+      {"offset": 0, "type": "float32", "word_order": "big", "byte_order": "big"},
+      {"offset": 2, "type": "float32", "word_order": "big", "byte_order": "big"},
+      {"offset": 4, "type": "float32", "word_order": "big", "byte_order": "big"},
+      {"offset": 6, "type": "float32", "word_order": "big", "byte_order": "big"}
+    ],
+    "fault_bytes": ["477fff00", "0000ffff"],
+    "fault_values": [65535]
+  },
+  "plausible_range": [-200, 850]
+}

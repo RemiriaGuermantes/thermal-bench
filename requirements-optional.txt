@@ -1,0 +1,3 @@
+# Optional: SCPI over VISA (GPIB, USB-TMC, VISA-managed network resources).
+# A VISA backend is also required, for example NI-VISA or pyvisa-py.
+pyvisa>=1.14
