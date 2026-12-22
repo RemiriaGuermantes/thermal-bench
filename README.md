@@ -1,28 +1,28 @@
 # 测热导台 · 热测量、计算与电源控制
 
-[English summary](README.en.md) · [GitHub](https://github.com/RemiriaGuermantes/thermal-bench) · **v0.1.0（2026-12-22）**
+[English summary](README.en.md) · [GitHub](https://github.com/RemiriaGuermantes/thermal-bench) · **v0.1.1（2026-12-22）**
 
 面向棒材动态法热扩散率/热导测量与两端动态热导测量的 Windows / Linux
 桌面程序。通用 Modbus 温度采集、数据拟合、实验记录、报告、标定链和可配置
 电源控制（电流源或开关量/继电器）都在同一个 Tkinter 界面里。
 
-> **初始公开版本：0.1.0（2026-12-22）。**
+> **当前版本：0.1.1（2026-12-22）。**
 > 软件采用 GNU GPL v3.0 only；技术文档采用 CC BY-SA 4.0。Windows/Linux
-> 便携包见 [Releases](https://github.com/RemiriaGuermantes/thermal-bench/releases/tag/v0.1.0)。
+> 便携包见 [Releases](https://github.com/RemiriaGuermantes/thermal-bench/releases/tag/v0.1.1)。
 > 实际电源、继电器和测温模块仍需在目标设备上验收。
 
 ![主界面，夜间主题（模拟数据）](docs/images/sample-dark.png)
 
 ## 下载
 
-0.1.0 发布包：
+0.1.1 发布包：
 
 - **Windows x64 便携包**：解压到可写目录后运行 `thermal-bench.exe`，不需要安装 Python。
 - **Linux x64 便携包**：解压到可写目录后运行 `./thermal-bench`，需要 X11 桌面（Wayland 走 XWayland）；不需要安装 Python。
 - 两个包都包含 [LICENSE](LICENSE)、[LICENSING.md](LICENSING.md)、
   [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)、字体 OFL 文本和第三方许可，
   并在应用内提供「关于」法律声明窗口。
-- 0.1.0 未做 Windows Authenticode 代码签名；Windows 可能显示未知发布者提示。
+- 0.1.1 未做 Windows Authenticode 代码签名；Windows 可能显示未知发布者提示。
   下载后请核对发布页附带的 `.sha256` 校验文件。
 
 从源码运行或自行构建见下文。
@@ -223,7 +223,7 @@ Modbus 寄存器布局和通道角色；内置 PT1000 只是可选配置。实�
 Windows 或 Linux 上安装运行时与构建依赖后执行：
 
 ```powershell
-# Windows（0.1.0 发布包版本锁定见 requirements-release.txt）
+# Windows（0.1.1 发布包版本锁定见 requirements-release.txt）
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-release.txt -r requirements-build.txt
 .\.venv\Scripts\python.exe tools/build_binary.py
 ```
@@ -234,8 +234,8 @@ Windows 或 Linux 上安装运行时与构建依赖后执行：
 .venv/bin/python tools/build_binary.py
 ```
 
-输出在 `release/`：Windows 为 `thermal-bench-0.1.0-windows-x64.zip`，Linux 为
-`thermal-bench-0.1.0-linux-x64.tar.gz`，并附 `.sha256` 校验文件。压缩包包含
+输出在 `release/`：Windows 为 `thermal-bench-0.1.1-windows-x64.zip`，Linux 为
+`thermal-bench-0.1.1-linux-x64.tar.gz`，并附 `.sha256` 校验文件。压缩包包含
 可执行文件、许可证、第三方许可文本、字体许可、文档和配置模板，不包含
 本机实验数据或自定义配置。发布标签 `v*` 会触发
 [.github/workflows/release.yml](.github/workflows/release.yml) 构建并创建
@@ -309,7 +309,7 @@ ui_language.json          界面语言偏好（已忽略）
   [RemiriaGuermantes](https://github.com/RemiriaGuermantes)，联系邮箱
   [DeGuermantesCSQ@outlook.com](mailto:DeGuermantesCSQ@outlook.com)。
 
-0.1.0 的源码和便携包均包含应用内「关于」法律声明窗口。真实仪器/硬件路径
+0.1.1 的源码和便携包均包含应用内「关于」法律声明窗口。真实仪器/硬件路径
 仍未完成实机验收。
 
 ## 安全声明

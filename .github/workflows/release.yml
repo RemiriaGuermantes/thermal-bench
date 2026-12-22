@@ -71,8 +71,9 @@ jobs:
 
       - name: Run packaged GUI smoke under Xvfb
         run: |
+          VERSION=$(.venv/bin/python -c "from core.version import VERSION; print(VERSION)")
           xvfb-run -a -s "-screen 0 1600x1200x24" \
-            release/thermal-bench-0.1.0-linux-x64/thermal-bench --smoke-test
+            "release/thermal-bench-${VERSION}-linux-x64/thermal-bench" --smoke-test
 
       - uses: actions/upload-artifact@v4
         with:

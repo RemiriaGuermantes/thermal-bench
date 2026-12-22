@@ -1,6 +1,6 @@
 # Thermal Bench · thermal measurement, calculation & power control
 
-[中文说明](README.md) · [GitHub](https://github.com/RemiriaGuermantes/thermal-bench) · **v0.1.0 (2026-12-22)**
+[中文说明](README.md) · [GitHub](https://github.com/RemiriaGuermantes/thermal-bench) · **v0.1.1 (2026-12-22)**
 
 A Windows and Linux desktop application for two periodic thermal-transport
 measurements: a multi-frequency rod method for thermal diffusivity/conductivity,
@@ -9,10 +9,10 @@ acquisition, analysis, experiment records, reports, calibration records, and
 configurable power control (current source or switch/relay) in one Tkinter
 interface.
 
-> **Initial public release: 0.1.0 (2026-12-22).**
+> **Current release: 0.1.1 (2026-12-22).**
 > Software is licensed under GNU GPL v3.0 only; documentation under CC BY-SA
 > 4.0. Windows/Linux packages are in
-> [Releases](https://github.com/RemiriaGuermantes/thermal-bench/releases/tag/v0.1.0).
+> [Releases](https://github.com/RemiriaGuermantes/thermal-bench/releases/tag/v0.1.1).
 > Real power sources, relays and temperature modules still require on-device
 > validation.
 
@@ -20,7 +20,7 @@ interface.
 
 ## Downloads
 
-0.1.0 packages:
+0.1.1 packages:
 
 - **Windows x64 portable zip:** extract to a writable directory and run
   `thermal-bench.exe`; no Python installation is required.
@@ -30,7 +30,7 @@ interface.
 - Both packages include [LICENSE](LICENSE), [LICENSING.md](LICENSING.md),
   [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), the font OFL texts and
   third-party license texts, and expose the in-app About/Legal dialog.
-- The 0.1.0 Windows executable is not Authenticode-signed, so Windows may show
+- The 0.1.1 Windows executable is not Authenticode-signed, so Windows may show
   an unknown-publisher prompt. Verify the `.sha256` file attached to the
   release before running it.
 
@@ -246,7 +246,7 @@ Important limits:
 Install runtime and build dependencies, then run:
 
 ```powershell
-# Windows (0.1.0 package versions are pinned in requirements-release.txt)
+# Windows (0.1.1 package versions are pinned in requirements-release.txt)
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-release.txt -r requirements-build.txt
 .\.venv\Scripts\python.exe tools/build_binary.py
 ```
@@ -257,8 +257,8 @@ Install runtime and build dependencies, then run:
 .venv/bin/python tools/build_binary.py
 ```
 
-Outputs go to `release/`: `thermal-bench-0.1.0-windows-x64.zip` on Windows and
-`thermal-bench-0.1.0-linux-x64.tar.gz` on Linux, each with a `.sha256` file.
+Outputs go to `release/`: `thermal-bench-0.1.1-windows-x64.zip` on Windows and
+`thermal-bench-0.1.1-linux-x64.tar.gz` on Linux, each with a `.sha256` file.
 The archive contains the executable, project licenses, third-party license
 texts, font licenses, documentation and profile templates, and never includes
 local experiment data or custom profiles. Pushing a tag matching `v*` triggers
@@ -344,7 +344,7 @@ Each experiment directory contains `meta.json`, `raw_T*.csv`, `prompts_T*.csv`,
   [RemiriaGuermantes](https://github.com/RemiriaGuermantes), contact
   [DeGuermantesCSQ@outlook.com](mailto:DeGuermantesCSQ@outlook.com).
 
-Both the 0.1.0 source tree and portable packages include the in-app About/Legal
+Both the 0.1.1 source tree and portable packages include the in-app About/Legal
 dialog. Real instrument and hardware paths still need on-device validation.
 
 ## Safety
