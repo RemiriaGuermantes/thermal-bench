@@ -105,7 +105,12 @@ Results include:
 
 - K=0 (adiabatic approximation) and freely fitted K models;
 - warnings when K hits a boundary or the periods are insufficient/unidentifiable;
-- G and K, or the symbolic ratios when C_ref is unknown.
+- G and K, or the symbolic ratios when C_ref is unknown;
+- when the fitted τ > 0, the exact swapped solution and a warning: the reference
+  block time constant C_ref/(G+K) and the sensor-lag difference τ are
+  interchangeable in the transfer function. Both branches are shown; the
+  measurement alone cannot determine which is which. Independent τ calibration
+  or a joint fit with two different known C_ref values is required.
 
 Each Mode B session records one object; it does not compute an ON/OFF switching
 ratio. Mode A and Mode B results are not interchangeable. Both modes may use a

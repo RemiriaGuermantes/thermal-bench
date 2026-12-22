@@ -54,7 +54,9 @@ Run from source or build locally as described below.
   The model requires the cold sensor at the sample's actual insulated end;
   no additional conductive sample segment or heat sink may be behind it.
 - **Mode B (two-end stack):** total thermal conductance G (W/K) and leak K,
-  with K=0 and fitted-K models; unknown C_ref is kept symbolic.
+  with K=0 and fitted-K models; unknown C_ref is kept symbolic. When τ > 0,
+  the reference-block time constant and sensor-lag difference can swap; both
+  equivalent solutions are reported with a warning instead of silently choosing.
 - **Ambient correction:** the ambient-role curve is always recorded; detrending
   it for a fit is off by default and never modifies raw data.
 - **Configurable power:** JSON profiles for SCPI (TCP, serial, optional VISA)

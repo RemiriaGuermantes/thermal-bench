@@ -1124,6 +1124,8 @@ class SwitchTab(ttk.Frame):
                 "sigma_K_fit", "sigma_K_C_ref", "sigma_K",
                 "sigma_K_expanded", "tau", "sigma_tau",
                 "chi2", "dof", "condition", "rank", "n_active", "warnings",
+                "ambiguous", "alt_G", "alt_K", "alt_tau",
+                "alt_G_over_C_ref", "alt_K_over_C_ref",
             )
             return {k: v.get(k) for k in keys} | {
                 "ok": True, "leak_fit": bool(v.get("leak_fit"))}
@@ -1233,7 +1235,10 @@ class SwitchTab(ttk.Frame):
         except Exception as exc:
             self._say(f"报告生成失败：{type(exc).__name__}: {exc}", "fault")
         results = analysis["results"]
-        if analysis.get("C_ref_unknown") and results["k0"]["ok"] and results["kfit"]["ok"]:
+        if analysis.get("ambiguous"):
+            self._say("拟合完成：τ>0 时存在互换双解，报告已并列给出两组；"
+                      "仅凭本测量不能唯一确定 G/K", "warn")
+        elif analysis.get("C_ref_unknown") and results["k0"]["ok"] and results["kfit"]["ok"]:
             self._say("拟合完成：C_ref 未知，G/K 以 C_ref 的倍率给出", "warn")
         elif results["k0"]["ok"] and results["kfit"]["ok"]:
             self._say("拟合完成：K=0 与 K 拟合两套结果已给出", "ok")

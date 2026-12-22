@@ -274,6 +274,44 @@ def _covariance_sigma(result):
     return sigma
 
 
+def _alternate_solution(g, k, tau, c_ref):
+    """Return the exact swapped branch when both time constants are positive.
+
+    The model is P / ((1 + i*omega*a)(1 + i*omega*tau)) with
+    P = G/(G+K) and a = C_ref/(G+K).  Swapping a and tau gives another
+    parameter set with exactly the same transfer function.
+    """
+    try:
+        g = float(g)
+        k = float(k)
+        tau = float(tau)
+        c_ref = float(c_ref)
+    except (TypeError, ValueError):
+        return None
+    if not (np.isfinite(g) and np.isfinite(k) and np.isfinite(tau)
+            and np.isfinite(c_ref)):
+        return None
+    # 数值拟合在真 τ≈0 时可能给出 1e-17 量级的正噪声；不要把它当成
+    # 物理上的正时间常数（否则互换支的 G'=C_ref/τ 会变成天文数字）。
+    if g <= 0 or k < 0 or tau <= 1e-9 or c_ref <= 0:
+        return None
+    s = g + k
+    if s <= 0:
+        return None
+    p = g / s
+    alt_s = c_ref / tau
+    if not np.isfinite(alt_s) or alt_s <= 0:
+        return None
+    alt_g = p * alt_s
+    alt_k = (1.0 - p) * alt_s
+    alt_tau = c_ref / s
+    if not (np.isfinite(alt_g) and np.isfinite(alt_k)
+            and np.isfinite(alt_tau) and alt_g > 0 and alt_k >= 0
+            and alt_tau > 0):
+        return None
+    return {"G": alt_g, "K": alt_k, "tau": alt_tau}
+
+
 def _variant(points, c_ref, sigma_c_ref, leak_fit, unknown_c=False):
     label = LEAK_LABELS[LEAK_FIT if leak_fit else LEAK_ZERO]
     variant = {
@@ -298,6 +336,9 @@ def _variant(points, c_ref, sigma_c_ref, leak_fit, unknown_c=False):
         "sigma_K_over_C_ref": float("nan"),
         "sigma_K_over_C_ref_expanded": float("nan"),
         "tau": float("nan"), "sigma_tau": float("nan"),
+        "ambiguous": False,
+        "alt_G": None, "alt_K": None, "alt_tau": None,
+        "alt_G_over_C_ref": None, "alt_K_over_C_ref": None,
         "chi2": float("nan"), "dof": 0, "condition": float("nan"),
         "rank": 0, "n_active": 0, "warnings": [],
     }
@@ -371,6 +412,19 @@ def _variant(points, c_ref, sigma_c_ref, leak_fit, unknown_c=False):
         else:
             variant["sigma_K"] = 0.0
             variant["sigma_K_expanded"] = 0.0
+    alt = _alternate_solution(g, k, float(variant["tau"]), fit_c_ref)
+    if alt is not None:
+        variant["ambiguous"] = True
+        variant["alt_tau"] = alt["tau"]
+        variant["alt_G_over_C_ref"] = alt["G"]
+        variant["alt_K_over_C_ref"] = alt["K"]
+        variant["alt_G"] = None if unknown_c else alt["G"]
+        variant["alt_K"] = (
+            (0.0 if not leak_fit else None) if unknown_c else alt["K"])
+        variant["warnings"].append(
+            "解不唯一：τ>0 时参考块等效时间常数 C_ref/(G+K) 与传感器时差 τ "
+            "可互换，报告同时给出另一组等效解；仅凭本测量不能区分，需独立"
+            "标定 τ 或使用两个已知 C_ref 联合测量")
     if np.isfinite(fit["chi2"]) and fit["chi2"] > CHI2_WARN:
         variant["warnings"].append(
             f"拟合 χ²/dof = {fit['chi2']:.2f} 偏大，请检查模型与数据")
@@ -406,6 +460,7 @@ def analyse_points(points, c_ref, sigma_c_ref):
         "C_ref_unknown": bool(unknown_c),
         "sigma_C_ref": sigma_value,
         "results": results,
+        "ambiguous": any(r.get("ambiguous") for r in results.values()),
         "report": report,
         "points": len(points),
     }
@@ -459,6 +514,25 @@ def _variant_report(variant):
         f"{_fmt(variant['sigma_tau'], '.4g')} s"
         f"；χ²/dof = {_fmt(variant['chi2'], '.2f')}"
         f"；条件数 {_fmt(variant['condition'], '.1e')}")
+    if variant.get("ambiguous"):
+        lines.append("  【双解警告】τ>0 时存在互换等效解：")
+        if variant.get("C_ref_unknown"):
+            lines.append(
+                f"    G′/C_ref = {_fmt(variant['alt_G_over_C_ref'], '.4f')} s⁻¹"
+                f"；K′/C_ref = {_fmt(variant['alt_K_over_C_ref'], '.4g')} s⁻¹"
+                f"；τ′ = {_fmt(variant['alt_tau'], '.4g')} s")
+        else:
+            lines.append(
+                f"    G′ = {_fmt(variant['alt_G'], '.4f')} W/K"
+                f"；K′ = {_fmt(variant['alt_K'], '.4g')} W/K"
+                f"；τ′ = {_fmt(variant['alt_tau'], '.4g')} s")
+        lines.append(
+            "    参考块等效时间常数 C_ref/(G+K) 与传感器时差 τ 对调后得到"
+            "另一组等效解；两组传递函数与拟合残差相同，仅凭本测量不能判定"
+            "哪组是传感器 τ。")
+        lines.append(
+            "    需独立标定 τ，或用两个不同已知 C_ref 联合测量来破除对称性；"
+            "互换解不另给协方差。")
     if variant.get("C_ref_unknown"):
         lines.append(
             "  不确定度分量：仅回归；C_ref 未知，无 C_ref 相对误差项")

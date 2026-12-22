@@ -420,6 +420,60 @@ class TestConductance(unittest.TestCase):
                                delta=0.01)
         self.assertNotIn("switch_ratio", analysis)
 
+    def test_positive_tau_reports_swapped_solution(self):
+        points = self._points(
+            periods=(1, 2, 4, 8, 16, 32, 64), G=1.5, K=0.0, C=50.0,
+            tau=60.0, noise=0.0)
+        analysis = conductance.analyse_points(points, 50.0, 0.0)
+        self.assertTrue(analysis["ambiguous"])
+        for key in ("k0", "kfit"):
+            result = analysis["results"][key]
+            self.assertTrue(result["ambiguous"])
+            g_values = sorted((result["G"], result["alt_G"]))
+            tau_values = sorted((result["tau"], result["alt_tau"]))
+            self.assertAlmostEqual(g_values[0], 50.0 / 60.0, delta=0.005)
+            self.assertAlmostEqual(g_values[1], 1.5, delta=0.005)
+            self.assertAlmostEqual(tau_values[0], 50.0 / 1.5, delta=0.1)
+            self.assertAlmostEqual(tau_values[1], 60.0, delta=0.1)
+        self.assertIn("双解", analysis["report"])
+        self.assertIn("互换", analysis["report"])
+
+    def test_alternative_branch_preserves_k_ratio(self):
+        points = self._points(
+            periods=(1, 2, 4, 8, 16, 32, 64), G=1.5, K=0.02, C=50.0,
+            tau=60.0, noise=0.0)
+        analysis = conductance.analyse_points(points, 50.0, 0.0)
+        self.assertTrue(analysis["ambiguous"])
+        for key in ("k0", "kfit"):
+            result = analysis["results"][key]
+            self.assertTrue(result["ambiguous"])
+            if key == "kfit":
+                self.assertGreater(result["alt_K"], 0.0)
+            else:
+                self.assertEqual(result["alt_K"], 0.0)
+            self.assertAlmostEqual(
+                result["alt_G"] / (result["alt_G"] + result["alt_K"]),
+                result["G"] / (result["G"] + result["K"]), places=5)
+
+    def test_unknown_c_ref_also_reports_swapped_ratio(self):
+        points = self._points(
+            periods=(1, 2, 4, 8, 16, 32, 64), G=1.5, K=0.0, C=50.0,
+            tau=60.0, noise=0.0)
+        analysis = conductance.analyse_points(points, 0.0, 0.1)
+        self.assertTrue(analysis["ambiguous"])
+        result = analysis["results"]["k0"]
+        self.assertTrue(result["ambiguous"])
+        self.assertIsNone(result["alt_G"])
+        self.assertIsNotNone(result["alt_G_over_C_ref"])
+        self.assertIn("G′/C_ref", analysis["report"])
+
+    def test_zero_tau_has_no_swapped_branch(self):
+        analysis = conductance.analyse_points(
+            self._points(tau=0.0, noise=0.0), 8.0, 0.16)
+        self.assertFalse(analysis["ambiguous"])
+        for result in analysis["results"].values():
+            self.assertFalse(result["ambiguous"])
+
     def test_poor_data_says_cannot_fit(self):
         one = conductance.analyse_points(self._points(periods=(20,)), 8.0, 0.1)
         for result in one["results"].values():
