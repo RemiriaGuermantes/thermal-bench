@@ -30,7 +30,7 @@ jobs:
       - name: Build Windows portable package
         run: python tools/build_binary.py
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: windows-binary
           path: |
@@ -75,7 +75,7 @@ jobs:
           xvfb-run -a -s "-screen 0 1600x1200x24" \
             "release/thermal-bench-${VERSION}-linux-x64/thermal-bench" --smoke-test
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: linux-binary
           path: |
