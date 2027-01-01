@@ -1,6 +1,6 @@
 # Exact runtime versions used for the 0.1.2 portable packages.
 # Both Windows and Linux packages build with Python 3.12; source users may
 # keep the lower bounds in requirements.txt.
-numpy==2.5.5
+numpy==2.6.0
 Pillow==13.0.0
 pyserial==3.5

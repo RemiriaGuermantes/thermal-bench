@@ -1,4 +1,4 @@
 # Runtime dependencies (Python 3.12+)
-numpy>=2.5.5
+numpy>=2.6.0
 Pillow>=13.0.0
 pyserial>=3.5
